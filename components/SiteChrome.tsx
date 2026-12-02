@@ -6,6 +6,7 @@ import Footer from "./Footer";
 import PromoPopup from "./PromoPopup";
 import CartDrawer from "./CartDrawer";
 import ScrollProgress from "./ScrollProgress";
+import AttributionCapture from "./AttributionCapture";
 import SaleBar from "./SaleBar";
 import { useSaleActive } from "@/lib/sale";
 
@@ -16,6 +17,7 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
   const sale = useSaleActive();
   return (
     <CartProvider>
+      <AttributionCapture />
       <ScrollProgress />
       <Nav />
       {children}
