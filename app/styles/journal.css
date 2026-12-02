@@ -1,0 +1,47 @@
+/* Journal (blog) pages, scoped under .cc-journal (layered on story.css) */
+
+.cc-journal .journal-index { padding-top: 150px; }
+.cc-journal .journal-list { display: grid; gap: 40px; max-width: 900px; }
+.cc-journal .journal-card { display: block; text-decoration: none; border: 1px solid rgba(201,168,76,0.22); background: var(--dark); transition: border-color .2s, transform .2s; }
+.cc-journal .journal-card:hover { border-color: var(--gold); transform: translateY(-2px); }
+.cc-journal .journal-card img { width: 100%; height: auto; display: block; }
+.cc-journal .journal-card-body { padding: 28px 30px 32px; }
+.cc-journal .journal-date { font-size: 0.58rem; letter-spacing: 3px; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+.cc-journal .journal-card-title { font-family: var(--font-serif); font-size: clamp(1.3rem, 2.4vw, 1.9rem); line-height: 1.25; color: var(--cream); margin-bottom: 12px; }
+.cc-journal .journal-card-excerpt { font-size: 0.84rem; line-height: 1.9; color: rgba(255,255,255,0.62); margin-bottom: 18px; }
+.cc-journal .journal-read { font-size: 0.64rem; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--gold); }
+
+.cc-journal .journal-article { padding: 150px 64px 110px; }
+.cc-journal .journal-head { max-width: 820px; margin: 0 auto 40px; }
+.cc-journal .journal-back { color: var(--gold); text-decoration: none; }
+.cc-journal .journal-title { font-family: var(--font-serif); font-size: clamp(2rem, 4.6vw, 3.6rem); line-height: 1.12; color: #F1E6D6; font-weight: 700; margin: 8px 0 18px; }
+.cc-journal .journal-excerpt { font-family: var(--font-serif); font-style: italic; font-size: clamp(1.05rem, 1.8vw, 1.35rem); line-height: 1.6; color: var(--gold-light); }
+.cc-journal .journal-hero { max-width: 1000px; margin: 0 auto 56px; border: 1px solid rgba(201,168,76,0.25); }
+.cc-journal .journal-hero img { width: 100%; height: auto; display: block; }
+.cc-journal .journal-body { max-width: 820px; margin: 0 auto; }
+.cc-journal .journal-body .prose { max-width: none; }
+.cc-journal .journal-body .prose p { font-size: 0.95rem; }
+.cc-journal .journal-section { margin-top: 64px; padding-top: 44px; border-top: 1px solid rgba(201,168,76,0.14); }
+.cc-journal .journal-h2 { font-family: var(--font-serif); font-size: clamp(1.45rem, 2.8vw, 2.1rem); line-height: 1.25; color: var(--cream); margin-bottom: 18px; }
+.cc-journal .journal-picks { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 26px 0 28px; }
+.cc-journal .journal-pick { display: block; text-decoration: none; background: var(--dark); border: 1px solid rgba(255,255,255,0.08); transition: border-color .2s; }
+.cc-journal .journal-pick:hover { border-color: var(--gold); }
+.cc-journal .journal-pick img { width: 100%; height: auto; aspect-ratio: 4/5; object-fit: cover; display: block; background: #111; }
+.cc-journal .journal-pick.is-product img { object-fit: contain; background: #fff; padding: 6%; }
+.cc-journal .journal-pick-name { display: block; padding: 12px 14px 2px; font-size: 0.7rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--cream); }
+.cc-journal .journal-pick-price { display: block; padding: 0 14px 14px; font-size: 0.78rem; color: var(--gold); }
+.cc-journal .journal-cta { margin-top: 6px; }
+.cc-journal .journal-outro { margin-top: 72px; padding: 44px 40px; text-align: center; border: 1px solid rgba(201,168,76,0.3); background: rgba(201,168,76,0.04); }
+.cc-journal .journal-outro p { font-size: 0.95rem; line-height: 1.9; color: rgba(255,255,255,0.75); }
+.cc-journal .journal-sign { margin-top: 18px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--cream) !important; }
+.cc-journal .journal-tag { font-family: var(--font-serif); font-style: italic; color: var(--gold) !important; }
+
+@media (max-width: 1000px) {
+  .cc-journal .journal-index { padding-top: 120px; }
+  .cc-journal .journal-article { padding: 120px 16px 72px; }
+  .cc-journal .journal-card-body { padding: 22px 20px 26px; }
+  .cc-journal .journal-outro { padding: 32px 20px; }
+}
+@media (max-width: 700px) {
+  .cc-journal .journal-picks { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+}
