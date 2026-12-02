@@ -10,6 +10,7 @@
 
 import { NextResponse } from "next/server";
 import { SHOPIFY_DOMAIN, SHOPIFY_HANDLES } from "@/data/shopify";
+import { ATTR_KEYS } from "@/lib/attribution";
 
 export const runtime = "nodejs";
 
@@ -51,8 +52,25 @@ async function resolveVariantId(handle: string, size?: string, color?: string): 
   }
 }
 
+// Campaign tags go on the permalink twice: as plain utm_* params, which
+// Shopify's marketing attribution reads, and as cart attributes, which show on
+// the order itself (Order > Additional details) so every sale has its source.
+function attributionQuery(raw: unknown): string {
+  if (!raw || typeof raw !== "object") return "";
+  const q = new URLSearchParams();
+  for (const k of ATTR_KEYS) {
+    const v = (raw as Record<string, unknown>)[k];
+    if (typeof v !== "string" || !v.trim()) continue;
+    const clean = v.trim().slice(0, 100);
+    q.set(k, clean);
+    if (k.startsWith("utm_")) q.set(`attributes[${k}]`, clean);
+  }
+  const s = q.toString();
+  return s ? `?${s}` : "";
+}
+
 export async function POST(req: Request) {
-  const body = (await req.json().catch(() => ({}))) as { items?: CartItem[] };
+  const body = (await req.json().catch(() => ({}))) as { items?: CartItem[]; attribution?: unknown };
   const items = Array.isArray(body.items) ? body.items : [];
 
   const resolved = await Promise.all(
@@ -71,5 +89,7 @@ export async function POST(req: Request) {
     // on the Shopify storefront.
     return NextResponse.json({ error: "No checkout-ready items" }, { status: 422 });
   }
-  return NextResponse.json({ url: `https://${SHOPIFY_DOMAIN}/cart/${parts.join(",")}` });
+  return NextResponse.json({
+    url: `https://${SHOPIFY_DOMAIN}/cart/${parts.join(",")}${attributionQuery(body.attribution)}`,
+  });
 }
